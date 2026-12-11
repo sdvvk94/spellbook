@@ -1,0 +1,40 @@
+CREATE TABLE cards (
+    pk VARCHAR PRIMARY KEY,
+    id VARCHAR, 
+    name VARCHAR,
+    card_key VARCHAR,
+    set_code VARCHAR,
+    set_name VARCHAR,
+    collector_number VARCHAR,
+    legal_in_standard VARCHAR, 
+    legal_in_commander VARCHAR, 
+    rarity VARCHAR,
+    scryfall_uri VARCHAR,
+    keywords VARCHAR,
+    colors VARCHAR,
+    color_identity VARCHAR 
+);
+CREATE TABLE IF NOT EXISTS card_faces (
+    pk VARCHAR, 
+    face_name VARCHAR, 
+    mana_cost VARCHAR, 
+    cmc INTEGER, 
+    type_line VARCHAR, 
+    oracle_text VARCHAR, 
+    power VARCHAR, 
+    toughness VARCHAR, 
+    face_number UINT32,
+    PRIMARY KEY (pk, face_number)
+);
+CREATE TABLE IF NOT EXISTS inventory (
+    pk VARCHAR PRIMARY KEY,
+    card_key VARCHAR, 
+    available_quantity UINT32 DEFAULT 0, 
+    assigned_quantity UINT32 DEFAULT 0, 
+);
+CREATE TABLE IF NOT EXISTS assignments (
+    card_key VARCHAR, 
+    assignment VARCHAR, 
+    quantity UINT32 DEFAULT 0, 
+    PRIMARY KEY (card_key, assignment)
+);

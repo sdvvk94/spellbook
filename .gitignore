@@ -1,0 +1,7 @@
+.spellbook*history
+*.wal
+*.pyc
+*.csv
+*.html
+*.jsonl.gz
+*.pdf

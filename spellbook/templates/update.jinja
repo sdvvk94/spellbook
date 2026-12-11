@@ -1,0 +1,102 @@
+CREATE OR REPLACE TEMPORARY TABLE card_base AS 
+    SELECT
+        sha256(card_key) AS pk,
+        name,
+        id,
+        card_key,
+        set                                                                 AS set_code,
+        set_name,
+        collector_number,
+        legal_in_standard,
+        legal_in_commander,
+        rarity,
+        scryfall_uri,
+        keywords,
+        colors,
+        color_identity,
+        coalesce(face.name, NULL)                                           AS face_name,
+        coalesce(face.mana_cost, mana_cost)                                 AS mana_cost,
+        coalesce(convert_to_cmc(face.mana_cost), convert_to_cmc(mana_cost)) AS cmc,
+        coalesce(face.type_line, type_line)                                 AS type_line,
+        coalesce(face.oracle_text, oracle_text)                             AS oracle_text,
+        coalesce(face.power, power)                                         AS power,
+        coalesce(face.toughness, toughness)                                 AS toughness,
+        coalesce(face_number, 1)                                            AS face_number
+    FROM (
+        SELECT DISTINCT
+            concat_ws(
+                '-',
+                lower(cards.set),
+                lower(cards.collector_number)
+            )                                                       AS card_key,
+            cards.id,
+            cards.name,
+            cards.set,
+            cards.set_name,
+            cards.collector_number, 
+            cards.legalities.standard                               AS legal_in_standard,
+            cards.legalities.commander                              AS legal_in_commander,
+            cards.rarity,
+            cards.scryfall_uri,
+            array_to_string(list_sort(cards.keywords), ', ')        AS keywords,
+            array_to_string(list_sort(cards.colors), ', ')          AS colors,
+            array_to_string(list_sort(cards.color_identity), ', ')  AS color_identity,            
+            unnest(
+                CASE 
+                    WHEN cards.card_faces IS NOT NULL 
+                    THEN cards.card_faces 
+                    ELSE [{'name': NULL}]
+                END
+            ) as face, 
+            generate_subscripts(cards.card_faces, 1)                AS face_number,                              
+
+            cards.mana_cost,
+            cards.type_line,
+            cards.oracle_text,
+            cards.power,
+            cards.toughness
+        FROM read_ndjson(
+            "{{ url }}",
+            format="newline_delimited"
+        ) AS cards
+        WHERE 
+            layout IN ('normal', 'split', 'flip', 'transform', 'saga', 'adventure', 'prepare')
+    )
+;
+
+CREATE OR REPLACE TABLE cards AS (
+    SELECT DISTINCT
+        pk,
+        id,
+        name,
+        card_key,
+        set_code,
+        set_name,
+        collector_number,
+        legal_in_standard,
+        legal_in_commander,
+        rarity,
+        scryfall_uri,
+        keywords,
+        colors,
+        color_identity
+    FROM
+        card_base
+);
+
+CREATE OR REPLACE TABLE card_faces AS (
+    SELECT DISTINCT
+        pk,
+        face_name,
+        mana_cost,
+        cmc,
+        type_line,
+        oracle_text,
+        power,
+        toughness,
+        face_number
+    FROM 
+        card_base
+);
+
+DROP TABLE card_base;
