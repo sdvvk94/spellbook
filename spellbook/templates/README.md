@@ -1,1 +1,0 @@
-This folder will contain Jinja templates for SQL statements and HTML output
