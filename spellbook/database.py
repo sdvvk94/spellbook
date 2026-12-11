@@ -7,7 +7,7 @@ of the database.
 import duckdb as dd
 import jinja2
 from spellbook.scryfall import get_latest_bulk_set_uri
-from spellbook.parsers import get_mana_cost_from_mana_cost_string
+from spellbook.parsers import convert_to_cmc
 
 
 def _is_database_empty(db: dd.DuckDBPyConnection) -> bool:
@@ -58,7 +58,7 @@ def create_database(file_name: str) -> None:
         None
     """
     db = dd.connect(file_name)
-    db.create_function("convert_to_cmc", get_mana_cost_from_mana_cost_string)
+    db.create_function("convert_to_cmc", convert_to_cmc)
 
     if not _is_database_empty(db):
         print(f"! Database {file_name} is not empty, ", end="")
@@ -85,6 +85,6 @@ def open_database(file_name: str) -> dd.DuckDBPyConnection | None:
         dd.DuckDBPyConnection: connection to the current DuckDB/Spellbook database
     """
     db = dd.connect(file_name)
-    db.create_function("convert_to_cmc", get_mana_cost_from_mana_cost_string)
+    db.create_function("convert_to_cmc", convert_to_cmc)
 
     return db

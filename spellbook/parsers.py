@@ -62,7 +62,7 @@ def convert_card_input_to_card_keys(s: str) -> list[str]:
 #####
 # Mana cost (string) functions
 #####
-def get_mana_cost_from_mana_cost_string(mana_cost_string: str) -> int:
+def convert_to_cmc(mana_cost_string: str) -> int:
     """Convert mana_cost string of a Scryfall card object to mana cost.
 
     The string is first cleaned up somewhat as below:

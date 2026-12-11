@@ -1,7 +1,6 @@
 """
 This module contains all logic and models to mutate
 quantities in the database
-The functions all directly output to file. 
 """
 
 from typing import Literal
