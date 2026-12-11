@@ -15,7 +15,8 @@ class QuantityMutation(BaseModel):
     keys (dict[str, str]): key-pair values of the key fields, such as `pk` or `card_key`
         and the value of the specific record that needs updating, such
         as {"pk": "<hash">", "card_key": "fdn-227"}
-    quantity_mutation (int): quantity that needs to be added to the primary_field.
+    quantity_mutation (int): quantity that needs to be added to the primary_field. 
+        Can be negative, in which case it is removed.
     primary_field (str): field that will be changed by `quantity_mutation`
     dependent_field: field that will be changed in the opposite direction. Optional.
     """

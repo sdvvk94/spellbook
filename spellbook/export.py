@@ -51,6 +51,7 @@ class Card:
             ),
         )
 
+    # ROADMAP: the HTML template should move to Jinja
     def to_div(self) -> str:
         """Returns the fully formatted HTML string for this specific card."""
 
@@ -131,6 +132,7 @@ def html_grid(db: dd.DuckDBPyConnection):
 
     cards = [Card.from_dict(c) for c in res]
 
+    # ROADMAP: the HTML template should move to Jinja
     grid = "<html><head>"
     grid += '<meta charset="UTF-8">'
     grid += """

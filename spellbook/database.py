@@ -1,7 +1,9 @@
 """
-Module that handles all database operations, such as initializing tables,
+Module that handles basic database operations, such as initializing tables,
 fetching reference data, updating reference data, and checking the integrity
 of the database. 
+
+Mutating quantities and ensuring consistency in the tables is in mutate_quantity
 """
 
 import duckdb as dd
@@ -27,13 +29,14 @@ def _is_database_empty(db: dd.DuckDBPyConnection) -> bool:
 
 
 def update_reference_data(db: dd.DuckDBPyConnection) -> dd.DuckDBPyConnection:
-    """Gets the latest reference data from Scryfall and UPSERTs it into `cards` and `card_faces`
+    """Gets the latest reference data from Scryfall and replaces the `cards` and `card_faces`
+    tables
 
     Args
         db (dd.DuckDBPyConnection): connection to the current Spellbook database
 
     Returns
-        dd.DuckDBPyConnection | None: connection to Spellbook database or None if not valid
+        dd.DuckDBPyConnection: connection to Spellbook database
     """
     url = get_latest_bulk_set_uri("default_cards")
     print(f". Loading from {url}")
@@ -48,8 +51,7 @@ def update_reference_data(db: dd.DuckDBPyConnection) -> dd.DuckDBPyConnection:
 
 
 def create_database(file_name: str) -> None:
-    """Creates a Spellbook database in an empty DuckDB
-    To use the new database, use `open`
+    """Creates a Spellbook database in an empty DuckDB file
 
     Args
         file_name (str): name of the database file
@@ -74,9 +76,6 @@ def create_database(file_name: str) -> None:
 
 def open_database(file_name: str) -> dd.DuckDBPyConnection | None:
     """Opens a Spellbook database from file
-
-    When opening, the integrity/completeness of the database is checked. Returns None if
-    database is not a Spellbook database.
 
     Args
         file_name (str): name of the database file

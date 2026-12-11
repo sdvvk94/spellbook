@@ -1,6 +1,6 @@
 """
 Module that processes "delta files": Markdown 
-files of cards to add to  or remove from a 
+files of cards to add to or remove from a 
 Spellbook inventory, or to assign them to 
 or deassign them from an assignment.
 """
@@ -178,6 +178,7 @@ def read_delta_file(
 
     print(". Updating database...")
 
+    # ROADMAP: make this a transaction with rollback on error
     for mutation in mutations_to_perform:
         mutate_quantity(db=db, mutation=mutation)
         if mutation.table in statistics.mutations:
