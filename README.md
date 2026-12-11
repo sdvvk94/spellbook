@@ -22,9 +22,9 @@ Scryfall uses the set code and the collector number of a card to identify each c
 
 For example, the card Necromancer's Covenant from the set Commander 2015 has the set code `c15` and collector number `229`. You can see that in the URL: `https://scryfall.com/card/c15/229/necromancers-covenant`, and these two elements are also printed in the bottom left corner of a card. 
 
-![c15-229](https://cards.scryfall.io/small/front/3/5/3559d8f2-eed2-425f-b9de-a18ad6fddcb5.jpg?1783938059)
+![c15-229](https://cards.scryfall.io/normal/front/3/5/3559d8f2-eed2-425f-b9de-a18ad6fddcb5.jpg?1783938059)
 
-Combine these elements into a string separated by a hypen, and you get a __card key__: `c15-229`. A card key is quick to type and it is a unique and recognizable identifier. This card key is used to track all cards in Spellbook.
+Combine these elements into a string separated by a hypen, and you get a __card key__: `c15-229`. A card key is quick to type and it is a unique and recognizable identifier; each printing of each card has one. This card key is used to track all cards in Spellbook.
 
 ### Inventory and assignments
 
@@ -58,39 +58,53 @@ If you add a pipe (`|`) followed by a string it will assign that card to or deas
 
 You can use a _set command_ as a shortcut. In this case we set the set code for Foundations Jumpstart, `j25` as the default set to use from that point onwards, and we don't have to type it out every time. Use `!set` without a set code to reset this, or set another default set. 
 
-Spellbook will keep track of your stock levels at all time and make sure you do not add, remove or (de)assign cards you do not have enough of. 
+Spellbook will keep track of your stock levels at all times and make sure you do not add, remove or (de)assign cards you do not have enough of. 
 
-Personally, I have large delta files with stocktakes and delta files with the assignments that I track using Git. With this, I can recreate by database at any point. 
+Personally, I have large delta files with stocktakes and delta files with the assignments that I track using Git. With this, I can recreate my database at any point. 
 
 ## Usage
 
-More detailed setup instructions will be put here soon. The commands below assume you have started the program in your terminal. 
+More detailed setup instructions will be put here soon. The commands below assume you have cloned the code and started Spellbook in your terminal using 
+<code>python cli.py</code>
 
+---
 ```
 spellbook> create collection.db
 ```
 Spellbook fetches the latest data set from Scryfall, and creates a new Spellbook database `collection.db` in the current directory. If the database already exists, nothing will happen. 
+
+---
 ```
 spellbook> open collection.db
 ```
 Spellbook opens the database `collection.db` in the current directory. If all goes well, all commands you enter from that point will affect this database. 
+
+---
 ```
 spellbook> delta collection/stocktake_reality_fracture.md
 ```
 Spellbook opens the delta file `collection/stocktake_reality_fracture.md` and processes it. If there is any issue, it will report the issue and no changes will be written to your database. If not, your collection and/or assignments will be updated.
+
+---
 ```
 spellbook> export {archidekt|html}
 ```
 Spellbook will export your inventory to either Archidekt csv or HTML grid in the `folder` output in your current working directory. 
 _Note_: this functionality will be further refined and expanded later.
+
+---
 ```
 spellbook> update collection.db
 ```
 Spellbook fetches the latest data set from Scryfall and updates the reference data.
+
+---
 ```
 spellbook> close
 ```
 Spellbook closes the currently open database.
+
+---
 ```
 spellbook> exit
 ```
