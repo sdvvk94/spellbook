@@ -64,8 +64,16 @@ Personally, I have large delta files with stocktakes and delta files with the as
 
 ## Usage
 
-More detailed setup instructions will be put here soon. The commands below assume you have cloned the code and started Spellbook in your terminal using 
-<code>python cli.py</code>
+_More detailed setup instructions will be put here later_
+
+The following external dependencies need to be installed through pip:
+- `duckdb`
+- `jinja2`
+- `prompt_toolkit`
+- `pydantic`
+
+The commands below assume you have cloned the code and started Spellbook in your terminal using 
+<code>$ python cli.py</code>
 
 ---
 ```
